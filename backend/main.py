@@ -7,6 +7,15 @@ from backend.llm import analyze
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
 app = FastAPI()
+@app.middleware("http")
+async def catch_exceptions_middleware(request: Request, call_next):
+    try:
+        return await call_next(request)
+    except Exception:
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "Internal Server Error"}
+        )
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
