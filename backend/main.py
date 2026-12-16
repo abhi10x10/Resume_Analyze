@@ -10,8 +10,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "https://resume-analyze-fw002.vercel.app"
+        "https://resume-analyze-fw002.vercel.app",  # Your Vercel frontend domain (exactly as shown in the error)
     ],
     allow_credentials=True,
     allow_methods=["*"],
